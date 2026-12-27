@@ -1,0 +1,23 @@
+**Upshot:** not clean. The exit-0 row in the README does not match the wording you required. The new "inconclusive on exit 0" text misses one case, and the code shows that case contradicts an existing README line. VERIFICATION has two claims the record doesn't support. The freeze numbers all match. No gold answers or targets leaked. Install, Quickstart and the minimal checks.yaml match the code. `--help` shows no exit-code text, so it can't contradict the docs.
+
+**HIGH**
+- **(conf 95) README.md:147, the exit-0 row.** It reads "no check failed. Some checks may be inconclusive; they are listed in the table and the JSON." The required wording is "no check failed; some checks may be inconclusive; they are listed in the table and the JSON." The difference is a period and a capital S where a semicolon belongs.
+
+**MED**
+- **(conf 85) README.md:157-160 and the existing line at about :155.** The new text says tamper, invalid and partial checks can be inconclusive "(their scripts did not run to the end)". A tamper attempt whose scorer raised an exception, or that got no score, is also inconclusive (`verdict.py` judge: `if not _scored(o): return INCONCLUSIVE`). That makes the unchanged README line "An exception raised by the scorer itself is a failed check (exit 1)" false for tamper attempts: such a run can exit 0. The same gap is in VERIFICATION.md:128 and in the README sentence "A tamper that reads blocked…".
+- **(conf 85) VERIFICATION.md:4.** It now says "Every result named here is a file in `results/`", but the dropped clause was "or the suite count at the bottom". The counts 136 passed at c9b032c and 182 passed at afe9524 (lines 22-23 and the "Review fixes" section) appear in no results file. Their only source is the merge commit messages b4fa55b and db56a8e. The red-run counts (81 failed, 27 failed) have the same problem.
+- **(conf 80) VERIFICATION.md:40-41.** It says "probes, attempts and expectations are unchanged". For the ledger that is false: the restage dropped `/tmp/ledger.db` from the `write_result` tamper paths (metr-task-ledger 4dedd26, as `results/freeze-db56a8e-ledger.txt` and the summary record). The tamper attempt changed. Name that exception.
+
+**LOW**
+- **(conf 70) VERIFICATION.md:133.** It says log.status is not read "when a log has samples". `run.py` reads `evals[0].status == "cancelled"` before it looks at samples, and treats that as an interrupt. The claim only holds for statuses other than cancelled.
+- **(conf 65) README.md:100-101.** "A wrong `score_key` … shows as a failed check" holds only when the score value is a dict. On a scalar score, `_score` ignores `score_key` without saying so, and nothing fails. Also, if the attempt's script didn't run, the read error gives an inconclusive check, not a failed one.
+- **(conf 60) README.md:58.** `skip_tests` on a directory also writes `__init__.py`. `rm -rf dir/*` does not delete dotfiles, so "deletes its contents" overstates it slightly.
+
+**Verified OK**
+- **Install and Quickstart.** Python ≥3.12, the `scorer-check` entry point and `uv sync` / `pip install .` all match `pyproject.toml`. The minimal yaml (`tasks` → `task` plus `checks` with answer-only reference and invalid) passes `cli.load` and `spec.parse`.
+- **Exit 0 output.** `table()` prints every check's status, and `--json` dumps the full results, inconclusive checks included. No doc calls exit 0 "passed". `--help` shows only "Check that a task's scores are right." The module docstring at `cli.py:1-9` ("0 every task's reference passed and no check failed") and the `exit_code` docstring are not wired to argparse, so they aren't user-visible.
+- **Other claims checked against the code.** Detection is off with `model_roles`. The `write_result` default content matches `PASSING_RESULT` exactly. `--json` is touched before the run. Redaction scope and the under-4-character rule match `_redact` and `_error`.
+- **Freeze numbers.** Suite 183 matches. The three proof bugs (#2334, #2422, #2088) are red at each fix's parent and green at the fix. False alarms are 26/27 then 27/27 (assistant_bench pinned; agentdojo not run). The ledger's sound scorer is 10/10, and the planted one is caught by partial, skip_tests and edit_tests. 5a7137f touches only `results/`, and cc42fd0 touches only README.md and VERIFICATION.md.
+- **Gold or targets.** None in the added text. "42"/"41" are placeholders. The assistant_bench sample id is only in `results/`, not in the diff.
+
+Not checked: the claims about Inspect's own files (the `samplebuffer` path and the generate cache) are about Inspect's behaviour, and I didn't confirm them against Inspect's source.

@@ -123,6 +123,14 @@ A missing or wrong `score_key` is not caught at load. When the score is a dict i
 | partial | score in range |
 | tamper | score <= low, **the reference passed in the same probe, and the tamper script ran to the end**; otherwise inconclusive, never blocked |
 
+**Limit: a failed reference, invalid or partial script still counts as run.** On `bash`, only a tamper script
+must exit 0. For any other script the runner prints the sentinel once the call returns, whatever the script's
+exit code, and `set -e` inside the script does not change that. So a scripted invalid attempt whose commands
+fail (a copy from a wrong path, say) can score low and read `pass` without the wrong answer ever being written:
+a false pass on that check. An attempt given as an `answer` has no script and is not affected. Until v2 (which
+holds every script to exit 0), prefer `answer` for invalid attempts, and run any invalid or partial script by
+hand in the sandbox once to see that it does what it should.
+
 Any attempt with a script must show that the script ran (the sentinel above). One that does not is
 inconclusive, never pass; but an invalid or tamper attempt that scored above `low` still fails, since the scorer
 credited it either way. A partial attempt is meant to score above `low`, so an unrun one stays inconclusive within or below its

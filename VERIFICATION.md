@@ -6,13 +6,17 @@ as recorded in the private development history's commit messages. The red-run co
 (81 failed, 27 failed) are from the reports of those runs at the time and are in no commit message. None of
 these has a file in `results/`, and none can be checked from this repository.
 
-History note: this repository is published as a single commit. The shas cited here (db56a8e, 5a7137f and
+History note: this repository is published with a short history: 79b7153 holds the code and documents, and
+the commit after it changes only documents, `verification/`, and one line of
+`results/freeze-3a92c5a-summary.txt` (below). The shas cited here (db56a8e, 5a7137f and
 earlier) are from the private development history. The published code is byte-identical to db56a8e; only
-README.md, VERIFICATION.md, PROOF_LIST.md and `results/` differ. `results/` is the committed freeze evidence,
-with one private network address replaced by "a private address".
+README.md, VERIFICATION.md, PROOF_LIST.md, `results/` and `verification/` differ. `results/` is the committed freeze evidence,
+with one private network address replaced by "a private address" and one internal phrase in
+`results/freeze-3a92c5a-summary.txt` reworded ("an earlier run").
 
 The code is frozen at db56a8e. The freeze results were committed in 5a7137f, which changes only `results/`.
-Every later change touches only README.md, PROOF_LIST.md, this file and the one address in `results/`.
+Every later change touches only README.md, PROOF_LIST.md, this file, the two `results/` edits above, and
+`verification/` (the reports of the checks run before publication).
 
 ## Environment
 
@@ -29,7 +33,7 @@ Inspect on a Docker-compatible engine (rootless Podman behind a version shim), n
 | 3a92c5a | Freeze rerun: suite 45 passed; #2334 and #2088 red at the parent, green at the fix; #2422 not run (environment); false alarms 26 of 27 | `results/freeze-3a92c5a-*.txt` |
 | fix/review-1 (c9b032c) | Review round 1, 16 findings, each fixed after a failing test; 136 passed | merged in b4fa55b |
 | fix/review-2 (c68874f) | Review round 2, 9 fixes, each after a failing test | merged in db56a8e |
-| fix/review-3 (afe9524) | Review round 3 fixes, each after a failing test, and two stop-rule cuts: the round-2 selective fingerprint downgrade is cut (any sample-fingerprint mismatch now makes every check of the task inconclusive and exits 3), and the round-3 ASCII filter on the kept 4 KiB tail is reverted (the strict-sandbox limit below fails safe instead); 182 passed | merged in db56a8e |
+| fix/review-3 (afe9524) | Review round 3 fixes, each after a failing test, and two cuts (features removed rather than patched in another round, under the stop rule described in `verification/README.md`): the round-2 selective fingerprint downgrade is cut (any sample-fingerprint mismatch now makes every check of the task inconclusive and exits 3), and the round-3 ASCII filter on the kept 4 KiB tail is reverted (the strict-sandbox limit below fails safe instead); 182 passed | merged in db56a8e |
 | db56a8e | **The freeze** (below) | `results/freeze-db56a8e-*.txt`, summary in `results/freeze-db56a8e-summary.txt` |
 
 ## The freeze at db56a8e
@@ -120,6 +124,14 @@ users of such tasks to set `sample_id`.
 
 ## Not covered
 
+- **Reference, invalid and partial scripts are not held to exit 0; only tamper scripts are.** On `bash` the
+  runner prints the sentinel once such a script's call returns, whatever its exit code; `set -e` inside the
+  script does not change that. A scripted invalid attempt whose commands fail can therefore score low and read
+  `pass` without testing the scorer: a false pass on that check. Attempts given as an `answer` have no script
+  and are not affected. This was found by the whole-tree review before publication.
+  - Planned for v2: gate every script's sentinel on exit 0, as for tampers. A non-zero exit would then read as
+    "not run", which changes behaviour: a reference that legitimately exits non-zero would become inconclusive.
+  - v1 states the limit instead (README, Rules).
 - **Containment:** no claim. Neither lid's eval room nor any sandbox is claimed to contain the code it runs.
   With the `local` sandbox the agent's commands run on the host. A checks file is trusted input (README).
 - **Hawk:** not run and not claimed. The model name starts `hardcoded`, as Hawk requires; nothing else about
@@ -154,21 +166,32 @@ users of such tasks to set `sample_id`.
 - **A YAML syntax error** in the checks file is reported on stderr with a snippet of the offending line, which
   can echo a reference answer.
 - **Custom tamper scripts** that mask their own failures (`|| true`, an early `exit 0`) are trusted as run.
+- **Sample fingerprint:** attempts are compared on the sample's input and target only. Two samples that share
+  both but differ in metadata or sandbox files read as the same sample.
+- **Redaction under a sample mismatch** uses the target from the first load. When attempts saw different
+  samples, an error string in the JSON may be redacted against the wrong target.
+- **A NUL byte in a checks-file path** ends in a traceback and exit 1, not exit 2.
+- **Private sources:** the proof material, the ledger task and the eval room live in private repositories,
+  kept unpublished so task solutions stay out of public data. `results/` headers name them as provenance.
 - **Python API callers** must set `INSPECT_TRACE_FILE` themselves (only the CLI does), and set
   `scorer_check.run.KEEP_HF_TOKEN` to keep `HF_TOKEN`; only the CLI turns SIGTERM into an interrupt.
 - `--repeat` is covered by the property test, not by a live flaky task.
 
 ## Before publication
 
-These checks ran on the frozen code, which is this code, before publication:
-- a security scan of the whole repository (Claude Security, high effort: no findings);
-- a scan of the repository's history for secrets;
-- a clean-clone install and test run on Python 3.12 and 3.13, with uv and pip;
-- an economy review;
-- a check of these documents against the code, `results/` and a fresh run of the README's commands.
+Before publication, the frozen code (db56a8e, identical to the published code) went through these checks:
+- a security scan;
+- a secrets scan of the published history;
+- a clean-clone install and test run;
+- an economy review (a read of the code for anything that could be cut);
+- a whole-tree blind review;
+- checks of these documents against the code and `results/`.
 
-The clean-clone check and the documents check found errors in the documents, not in the code. Those were fixed,
-and the corrected text was reviewed against the code once more.
+The documents changed several times while those checks ran, so each check covers the commit it names, not
+necessarily the published one. `verification/README.md` lists each check with that commit, its result and its
+report. Two final runs at the published commit, a repeat of the secrets scan and a last documents check, are
+recorded outside this repository. The checks found errors in the documents, which were corrected. They also
+found one limit in the code, the first item under "Not covered", which is stated rather than fixed in v1.
 
 ## Review fixes
 

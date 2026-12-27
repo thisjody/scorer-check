@@ -45,4 +45,4 @@ replaced.
 
 ## Not used
 
-METR's own tasks, Terminal-Bench, open inspect_evals bugs (RFC section 4).
+METR's own tasks, Terminal-Bench, open inspect_evals bugs (reasons in the design document, which is not published).

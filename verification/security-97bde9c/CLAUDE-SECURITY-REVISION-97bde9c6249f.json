@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-27T20:35:40+00:00",
+  "duration_s": 604,
+  "scan_id": "a1f80582-7edb-4de1-a8e5-0555666b491f",
+  "mode": "scan",
+  "scan_prefix": "",
+  "scope": [],
+  "revision": {
+    "versioned": true,
+    "commit": "97bde9c6249fd37ff39f333e0994c83f060f9e27",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "revision_source": "self-reported",
+  "model": null,
+  "effort": "high",
+  "run_shape": {
+    "requested_effort": "high",
+    "collapsed": null,
+    "source": "coverage.json",
+    "diff_files": null,
+    "diff_lines": null,
+    "pre_existing": 0,
+    "scope_files": null,
+    "empty_diff": false,
+    "empty_scope": false,
+    "researchers_dispatched": 14,
+    "verification_runs": 1,
+    "skipped_components": [
+      {
+        "name": "results",
+        "paths": [
+          "results"
+        ],
+        "reason": "Captured text output from past test and freeze runs; data only, no executable code"
+      }
+    ],
+    "pruned_buckets": [
+      {
+        "group": "scorer-check-src",
+        "lens": "memory-and-unsafe"
+      },
+      {
+        "group": "scorer-check-tests",
+        "lens": "memory-and-unsafe"
+      }
+    ],
+    "completeness_check_outcome": "checked",
+    "unaccounted_top_level_dirs": [],
+    "inventory_fallback": null,
+    "top_level_dir_count": 3,
+    "target_files": 59,
+    "component_cap": 48,
+    "research_coverage": {
+      "files": 24,
+      "read": 24,
+      "not_reached": 0,
+      "unaccounted": 0,
+      "outside_components": 35,
+      "capped": false
+    }
+  },
+  "findings": {
+    "total": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "verification": {
+    "status": "verified",
+    "candidates": 0,
+    "candidates_deduped": 0,
+    "panel_votes": 0,
+    "panel_reviewed_findings": 0,
+    "panel_quorum_findings": 0,
+    "unreviewed_candidate_sites": 0,
+    "incomplete_panel_candidates": 0,
+    "attested_findings": 0,
+    "reason": null,
+    "reason_kind": null,
+    "researchers_dispatched": 14,
+    "researchers_returned": 14
+  }
+}
