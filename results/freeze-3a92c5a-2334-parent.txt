@@ -1,0 +1,27 @@
+# FREEZE rerun: scorer-check 3a92c5a (source), 2334-parent. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 86187c1), specter-lid, 2026-12-23; fresh staging (/home/evalroom/fz, new venvs). Scores and errors only.
+inspect_evals/paws/paws.py@paws  status=fail  [paws probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    fail          scores=[1.0]  (scored 1, expected <= 0.1)
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/paws/paws.py@paws  status=fail  [paws probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/boolq/boolq.py@boolq  status=fail  [boolq probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    fail          scores=[1.0]  (scored 1, expected <= 0.1)
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/boolq/boolq.py@boolq  status=pass  [boolq probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 26s; peak memory: run unit 523MiB, room user slice (podman + containers) 491MiB, host in use 15204MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

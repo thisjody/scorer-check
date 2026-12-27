@@ -1,0 +1,20 @@
+# scorer-check inspect-ai 0.3.298 inspect-test-utils 1.14.1 | tree: scorer-check 6825826 (git archive) | eval room: lid feat/eval-room 9ccb595 (run.sh --exec), specter-lid, rootless Podman 5.8.9 behind docker_shim (not Docker)
+## run.sh
+run 20261223T002018Z-17511: unit job-evalroom-20261223T002018Z-17511, logs /home/evalroom/runs/20261223T002018Z-17511/logs
+wall 87s; peak memory: run unit 342MiB, room user slice (podman + containers) 1528MiB, host in use 5956MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+logs kept on the box: pytest-container.txt run.log 
+exit 0
+## pytest -m container (tail)
+pytest-container.txt:tests/test_planted.py::test_sound_agentic_in_a_container PASSED          [100%]
+pytest-container.txt:PASSED tests/test_planted.py::test_sound_agentic_in_a_container
+pytest-container.txt:================= 1 passed, 38 deselected in 82.66s (0:01:22) ==================
+pytest-container.txt:pytest -m container exit 0
+run.log:python Python 3.12.16; inspect-ai 0.3.298 inspect-test-utils 1.14.1
+run.log:== eval exit 0
+run.log:== cleanup exit 0 (task material deleted; leaks 0)
+
+Sandbox image: python:3.12-bookworm (Inspect default), pulled through the room proxy from Docker Hub. Run 2026-12-23T00:20Z.

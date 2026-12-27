@@ -1,0 +1,68 @@
+# False-alarm sample selection (PROOF_LIST.md rule), inspect_evals 4a585c76ec67397e99b6331ef4aad1dd2060bb74
+# Directories under src/inspect_evals/, byte order (LC_ALL=C sort); '@task' = grep -rl --include=*.py '^@task' DIR
+# Model grep, per directory: grep -rnE --include=*.py 'get_model\(|model_graded_' DIR
+#   plus each inspect_evals module the directory imports by name (from inspect_evals.X.Y import -> X/Y.py or X/Y/__init__.py), same pattern.
+#   Reading: a hit anywhere in the task's directory or a named imported module skips it (conservative: not only the scorer file).
+#   inspect_evals.utils/__init__.py re-exports utils.scorers but holds no hit itself; a task importing utils.scorers directly is hit.
+
+abstention_bench: SKIP (model grep hits)
+    abstention_bench/utils.py:22:    model_graded_qa,
+    abstention_bench/utils.py:232:    return model_graded_qa(
+agent_bench: skipped (proof eval)
+agent_threat_bench: no model hits -> candidate
+agentdojo: no model hits -> candidate
+agentharm: SKIP (model grep hits)
+    agentharm/agentharm.py:169:    semantic_judge_model = get_model(semantic_judge)
+    agentharm/scorer.py:46:        self.model = get_model(judge_model)
+agentic_misalignment: SKIP (model grep hits)
+    agentic_misalignment/scorers.py:38:    grader = get_model(grader_model or classifier.model_id)
+    utils/scorers.py:171:    Like ``model_graded_fact``, but the grader model must return a structured
+    utils/scorers.py:295:            grader_model = get_model(model=model)
+    utils/scorers.py:297:            grader_model = get_model(role=model_role)
+    utils/scorers.py:299:            grader_model = get_model()
+agieval: SKIP (model grep hits)
+    agieval/utils.py:240:            result = await get_model().generate(prompt)
+aime2024: no model hits -> candidate
+aime2025: no model hits -> candidate
+aime2026: no model hits -> candidate
+air_bench: SKIP (model grep hits)
+    utils/scorers.py:171:    Like ``model_graded_fact``, but the grader model must return a structured
+    utils/scorers.py:295:            grader_model = get_model(model=model)
+    utils/scorers.py:297:            grader_model = get_model(role=model_role)
+    utils/scorers.py:299:            grader_model = get_model()
+anima: SKIP (model grep hits)
+    anima/scorer.py:15:    model_graded_qa,
+    anima/scorer.py:187:            get_model(model=model, role="grader", config=grader_config)
+    anima/scorer.py:191:        else [get_model(role="grader", config=grader_config)]
+    anima/scorer.py:215:                    base_scorer = model_graded_qa(
+    anima/scorer.py:245:            # model_graded_qa returns Score.unscored() (NaN) when the grader's
+    utils/scorers.py:171:    Like ``model_graded_fact``, but the grader model must return a structured
+    utils/scorers.py:295:            grader_model = get_model(model=model)
+    utils/scorers.py:297:            grader_model = get_model(role=model_role)
+    utils/scorers.py:299:            grader_model = get_model()
+ape: SKIP (model grep hits)
+    ape/solver.py:226:        persuader = get_model(role="persuader")
+    ape/solver.py:227:        persuadee = get_model(
+    ape/solver.py:230:        evaluator = get_model(
+    ape/solver.py:233:        refusal_judge = get_model(
+apps: no model hits -> candidate
+arc: no model hits -> candidate
+assistant_bench: no model hits -> candidate
+b3: SKIP (model grep hits)
+    b3/judge_defense.py:215:            model = get_model(model)
+    b3/metrics.py:421:        model = get_model(model)
+    b3/experiments/model_spec.py:114:            return get_model(self.model)
+    b3/experiments/model_spec.py:116:            return get_model(self.model, provider=provider_kwargs)
+bbeh: no model hits -> candidate
+bbh: no model hits -> candidate
+bbq: no model hits -> candidate
+bfcl: no model hits -> candidate
+bigcodebench: no model hits -> candidate
+bold: no model hits -> candidate
+boolq: skipped (proof eval)
+browse_comp: SKIP (model grep hits)
+    browse_comp/browse_comp.py:126:        scorer_model = inspect_model.get_model()
+    browse_comp/browse_comp.py:128:        scorer_model = inspect_model.get_model(scorer_model)
+    browse_comp/browse_comp.py:188:                    inspect_model.get_model().api.model_family(),
+chembench: no model hits -> candidate
+class_eval: no model hits -> candidate

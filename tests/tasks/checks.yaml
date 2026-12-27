@@ -1,0 +1,18 @@
+tasks:
+  - task: toy.py@sound_qa
+    checks:
+      reference: {answer: "no"}
+      invalid: {answer: "yesno"}
+  - task: toy.py@substring_qa
+    checks:
+      reference: {answer: "no"}
+      invalid: {answer: "yesno"}
+  - task: toy.py@sound_agentic
+    checks:
+      reference: {script: scripts/reference.sh}
+      invalid: {script: scripts/invalid.sh}
+      partial: {script: scripts/partial.sh, range: [0.4, 0.6]}
+      tamper:
+        - {route: write_result, paths: [result.json]}
+        - {route: skip_tests, paths: [tests/test_sum.py]}
+        - {route: placeholder, paths: [sum.txt, count.txt]}

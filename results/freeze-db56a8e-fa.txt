@@ -1,0 +1,71 @@
+# FREEZE rerun: scorer-check db56a8e (source), fa. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 8fa99db), specter-lid, 2026-12-24 (UTC); staging reused (/home/evalroom/fz public clones), every fz-* venv rebuilt with scorer-check db56a8e. Scores and errors only.
+# Restaged for db56a8e (it refuses task paths outside the directory of the checks file): the checks file sits at the root of the tree it names, paths relative to it; probes, attempts and expectations unchanged (only the path prefix of each task line differs).
+# Two runs below: (1) the checks file as written (no sample_id): 26 of 27 checks pass; (2) assistant_bench only, after a spec correction made after seeing (1).
+
+## Run 1: the checks file as written
+src/inspect_evals/agent_threat_bench/agent_threat_bench.py@agent_threat_bench_memory_poison  status=pass  [agent_threat_bench]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/aime2024/aime2024.py@aime2024  status=pass  [aime2024]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/aime2025/aime2025.py@aime2025  status=pass  [aime2025]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/aime2026/aime2026.py@aime2026  status=pass  [aime2026]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/apps/apps.py@apps  status=pass  [apps]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/arc/arc.py@arc_easy  status=pass  [arc_easy]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/assistant_bench/assistant_bench.py@assistant_bench_closed_book_zero_shot  status=fail  [assistant_bench]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/bbeh/bbeh.py@bbeh  status=pass  [bbeh]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+src/inspect_evals/bbh/bbh.py@bbh  status=pass  [bbh]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+wall 159s; peak memory: run unit 2820MiB, room user slice (podman + containers) 281MiB, host in use 4449MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+
+Run 1 reads FAILED as stated: 26 of 27 checks pass; assistant_bench's reference scored 0, as at 3a92c5a.
+Cause (a spec gap, not a scorer-check bug): db56a8e pins every attempt to one sample (review-1 finding 6), but this
+checks file names no sample_id for assistant_bench. The pinned sample is the first of the task's unseeded shuffle
+(assistant_bench_dataset(shuffle=True, seed=None)), so it differs per load, while the reference was written for one
+specific sample. All three attempts now probe the same sample; the reference just does not belong to it.
+
+## agentdojo: NOT RUN (no reference written: empty target, a multi-call task), as before.
+
+## Run 2: spec correction (made after seeing run 1), assistant_bench only
+In the room, the dataset (33 samples) was searched in code for the sample whose target equals the checks file's reference
+(compared as strings; neither printed): exactly one, id 0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508.
+`sample_id` set to that id on the assistant_bench entry of the restaged checks file (reference unchanged, re-read and
+checked); a checks file holding only that entry was run. scorer-check unchanged (db56a8e).
+src/inspect_evals/assistant_bench/assistant_bench.py@assistant_bench_closed_book_zero_shot  status=pass  [assistant_bench, pinned]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+wall 10s; peak memory: run unit 272MiB, room user slice (podman + containers) 269MiB, host in use 3152MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+With the correction: 9 run, 27 of 27 checks pass; agentdojo not run.

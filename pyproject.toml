@@ -1,0 +1,27 @@
+[project]
+name = "scorer-check"
+version = "0.1.0"
+description = "Score checks for Inspect tasks: a good attempt scores high; empty, wrong and tampering attempts score low."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "inspect-ai==0.3.298",  # exact: run.py reads Inspect internals (the "scorers" span, ToolEvent, the task loader)
+    "inspect-test-utils==1.14.1",  # the hardcoded model Hawk PR #3738 pins; pulls in pytest and inspect-scout at runtime
+    "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[project.scripts]
+scorer-check = "scorer_check.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not container'"
+markers = ["container: needs a container sandbox (a Docker-compatible engine); skipped by default"]

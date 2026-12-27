@@ -1,0 +1,23 @@
+# FREEZE rerun on scorer-check 3a92c5a: #2422 (agent_bench_os) NOT RUN IN FREEZE: the image build fails (environment).
+# Raw outcomes: freeze-3a92c5a-2422-parent.txt and freeze-3a92c5a-2422-fix.txt (every attempt: "Failed to build docker
+# containers"; 0 scores).
+
+## What fails
+The task image's first RUN step (the Dockerfile template at both commits) does `apt-get update` and then
+`apt-get install -y -t testing apt` from snapshot.debian.org. In the eval room as it stands (lid 86187c1), apt's
+connections to the room's proxy (a private address) are refused (ECONNREFUSED), the testing index is never fetched, and
+the install fails with "E: The value 'testing' is invalid for APT::Default-Release". From the same base image, curl
+(container root, which is the room uid) reaches the proxy, and the proxy logs it. This matches apt downloading as its
+sandbox user _apt, a subordinate uid on the host, which the room's firewall refuses at the proxy port (new connections to
+:18890 from any uid but the room uid are rejected). It was reproduced by hand on lid at 01:57-02:00Z.
+
+## Provenance of the earlier counted #2422 results (proof-2422.txt): a finding
+The counted parent and fix runs (00:50Z and 01:02Z) did not run this step: they reused a layer cached from a build at
+00:33Z, made before builds had any proxy environment. `apt-get install -t testing` only succeeds once the testing index
+has been fetched, and the proxy log holds no snapshot.debian.org request from that time. So at 00:33Z apt most likely reached
+snapshot.debian.org, and DNS, directly, as _apt, through the subordinate-uid firewall gap (lid FINDINGS-2026-12-23,
+finding 1). Only trusted code was involved: public inspect_evals at pinned commits and Debian's snapshot archive. The
+#2422 verdicts depend on the scorer's WORKDIR change, not on what that apt step installed, but their image was not built
+the way the room claims. That cached layer and its image were deleted at 01:42Z (box cleanup: ids 98222fb47b1f,
+5393dd665963 and their layers, including c8390f17afb8 for the apt step). A rerun after the firewall fix builds from
+nothing, through the proxy, with the proxy log as provenance.

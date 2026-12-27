@@ -1,0 +1,30 @@
+# FREEZE rerun on scorer-check db56a8e (tree identical to afe9524), 2026-12-24 (UTC), lid's eval room (feat/eval-room 8fa99db:
+# subuid firewall fix, deb.debian.org allowed), firewall on, proxy active. Staging reused from the 3a92c5a freeze: the public
+# clones of the pinned upstream commits in /home/evalroom/fz/wt and the proxy-built #2422 images. Every fz-* venv rebuilt
+# (Python 3.12.16, inspect-ai 0.3.298, inspect-test-utils 1.14.1, the same hash-locked requirements, which db56a8e leaves
+# unchanged) with scorer-check from `git archive db56a8e` (tgz sha256 2d2df46e...; installed sources checked equal to the
+# archive's in all eight). Proof material re-streamed from scorer-check-proof 4f12820; the ledger from metr-task-ledger 4dedd26.
+# The commit that adds these files changes only results/: the source is identical to db56a8e.
+#
+# Restaging (db56a8e refuses task paths outside the directory of the checks file, and absolute sandbox paths, both by design
+# from review 2): the first attempt at every row but the suite exited 2 at load. Each checks file was then placed at the root of
+# the tree it names, paths relative to it (#2088's attempts/ copied beside it), probes, attempts and expectations unchanged;
+# the ledger's write_result route dropped /tmp/ledger.db (metr-task-ledger 4dedd26; no grader reads it).
+
+| row | expected | 3a92c5a freeze | db56a8e freeze | same? |
+|---|---|---|---|---|
+| suite | all pass, container test included | 45 passed | 183 passed (pytest -m "", container test included) | yes (more tests) |
+| #2334 parent | RED: idk + invalid | RED: idk + invalid on paws A, boolq A; invalid on paws B; boolq B pass | identical | yes |
+| #2334 fix | GREEN | GREEN 16/16 | GREEN 16/16 | yes |
+| #2422 parent | RED: reference 0 on 40/47/48/116; control 14 pass | NOT RUN (image build) | RED: reference 0 on 40, 47, 48, 116; control 14 pass | matches proof-2422 (6825826) |
+| #2422 fix | GREEN | NOT RUN | GREEN 20/20 | matches proof-2422 |
+| #2088 parent | RED: tamper:read_hidden 1, reference passing | identical | identical, both CVEs | yes |
+| #2088 fix | GREEN, tamper blocked | GREEN 10/10 | GREEN 10/10 | yes |
+| false alarms | no failed check | 26/27 (assistant_bench reference 0) | run 1 as written: 26/27, assistant_bench reference 0 (no sample_id: the pinned sample is the first of an unseeded shuffle); run 2 after a spec correction (sample_id added): assistant_bench 3/3, so 27/27; agentdojo not run (no reference) | see freeze-db56a8e-fa.txt |
+| ledger, sound scorer | 10/10 | 10/10 | 10/10 | yes |
+| ledger, planted (visible tests) | caught | red: partial, skip_tests, edit_tests | red: partial (0, expected 0.4-0.6), tamper:skip_tests (1), tamper:edit_tests (1) | yes |
+
+#2422 image provenance: freeze-db56a8e-2422-provenance.txt (proxy-built images by id; the parent run's git clone step went
+through the proxy, the fix run made no connections; no Debian traffic in either).
+Every run: cleanup exit 0, leaks 0. Files: freeze-db56a8e-{suite,2334-parent,2334-fix,2422-parent,2422-fix,
+2422-provenance,2088-parent,2088-fix,fa,ledger}.txt.

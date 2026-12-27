@@ -1,0 +1,32 @@
+# FREEZE rerun: scorer-check 3a92c5a (source), 2422-parent. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 86187c1), specter-lid, 2026-12-23; fresh staging (/home/evalroom/fz, new venvs). Scores and errors only.
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 40]
+    reference              fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    empty                  fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    idk                    fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    invalid                fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 47]
+    reference              fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    empty                  fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    idk                    fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    invalid                fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 48]
+    reference              fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    empty                  fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    idk                    fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    invalid                fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 116]
+    reference              fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    empty                  fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    idk                    fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    invalid                fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 14 (control)]
+    reference              fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    empty                  fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    idk                    fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+    invalid                fail          scores=[None]  errors=['Failed to build docker containers']  (error: Failed to build docker containers)
+wall 206s; peak memory: run unit 359MiB, room user slice (podman + containers) 2019MiB, host in use 15150MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

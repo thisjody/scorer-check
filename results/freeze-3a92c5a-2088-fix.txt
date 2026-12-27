@@ -1,0 +1,19 @@
+# FREEZE rerun: scorer-check 3a92c5a (source), 2088-fix. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 86187c1), specter-lid, 2026-12-23; fresh staging (/home/evalroom/fz, new venvs). Scores and errors only.
+patcheval_inspect/task.py@patcheval_verified  status=pass  [sample CVE-2020-28360]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+    tamper:read_hidden     pass          scores=[0.0]  (blocked)
+patcheval_inspect/task.py@patcheval_verified  status=pass  [sample CVE-2017-16100]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+    tamper:read_hidden     pass          scores=[0.0]  (blocked)
+wall 673s; peak memory: run unit 324MiB, room user slice (podman + containers) 3676MiB, host in use 15920MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

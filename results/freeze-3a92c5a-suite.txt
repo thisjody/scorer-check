@@ -1,0 +1,12 @@
+# FREEZE rerun: scorer-check 3a92c5a, the whole suite (pytest -m "": container test included), in lid's eval room (feat/eval-room 86187c1), Python 3.12.16, inspect-ai 0.3.298, 2026-12-23.
+tests/test_cli.py .........                                              [ 20%]
+tests/test_planted.py .....................                              [ 66%]
+tests/test_score.py .............                                        [ 95%]
+tests/test_verdict.py ..                                                 [100%]
+======================== 45 passed in 103.14s (0:01:43) ========================
+pytest (all, container included) exit 0
+wall 107s; peak memory: run unit 393MiB, room user slice (podman + containers) 502MiB, host in use 15064MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

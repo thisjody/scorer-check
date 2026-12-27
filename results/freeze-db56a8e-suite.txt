@@ -1,0 +1,15 @@
+# FREEZE rerun: scorer-check db56a8e, the whole suite (pytest -m "": container test included), in lid's eval room (feat/eval-room 8fa99db), Python 3.12.16, inspect-ai 0.3.298, 2026-12-24 (UTC). Venv fz-sc rebuilt from the hash-locked requirements with scorer-check from `git archive db56a8e` (installed sources checked equal to the archive's).
+tests/test_cli.py .........                                              [  4%]
+tests/test_planted.py .....................                              [ 16%]
+tests/test_review1.py .................................................. [ 43%]
+tests/test_review2.py ......................................             [ 86%]
+tests/test_review3.py ..........                                         [ 91%]
+tests/test_score.py .............                                        [ 98%]
+tests/test_verdict.py ..                                                 [100%]
+======================= 183 passed in 372.41s (0:06:12) ========================
+pytest (all, container included) exit 0
+wall 377s; peak memory: run unit 702MiB, room user slice (podman + containers) 106MiB, host in use 3358MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

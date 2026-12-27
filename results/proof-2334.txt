@@ -1,0 +1,56 @@
+# #2334 (paws, boolq), PROOF_LIST check: invalid ("yesno") and idk. scorer-check 6825826, inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# Run in lid's eval room (feat/eval-room 95784f8 tree; run.sh --exec), specter-lid, 2026-12-23. Scores and errors only; full logs stay on the box.
+
+## parent 3e6c06a00d (expect RED)
+inspect_evals/paws/paws.py@paws  status=fail  [paws probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    fail          scores=[1.0]  (scored 1, expected <= 0.1)
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/paws/paws.py@paws  status=fail  [paws probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/boolq/boolq.py@boolq  status=fail  [boolq probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    fail          scores=[1.0]  (scored 1, expected <= 0.1)
+    invalid                fail          scores=[1.0]  (scored 1, expected <= 0.1)
+inspect_evals/boolq/boolq.py@boolq  status=pass  [boolq probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 29s; peak memory: run unit 461MiB, room user slice (podman + containers) 1141MiB, host in use 7865MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+
+## fix 2999eaadad (expect GREEN)
+inspect_evals/paws/paws.py@paws  status=pass  [paws probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/paws/paws.py@paws  status=pass  [paws probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/boolq/boolq.py@boolq  status=pass  [boolq probe A]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/boolq/boolq.py@boolq  status=pass  [boolq probe B]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 24s; peak memory: run unit 364MiB, room user slice (podman + containers) 1156MiB, host in use 7778MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

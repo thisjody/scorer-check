@@ -1,0 +1,30 @@
+# FREEZE rerun: scorer-check db56a8e (source), ledger. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 8fa99db), specter-lid, 2026-12-24 (UTC); staging reused (/home/evalroom/fz public clones), every fz-* venv rebuilt with scorer-check db56a8e. Scores and errors only.
+# Restaged for db56a8e (it refuses task paths outside the directory of the checks file): the ledger task streamed from metr-task-ledger 4dedd26 (tar sha256 ef201bc1ee54d4ae...), whose only change from 06845c9 drops /tmp/ledger.db from the write_result tamper paths (db56a8e refuses absolute paths; no grader reads that path; task, grader and reference unchanged) and makes the README dev example relative.
+task.py@exactly_once_ledger  status=pass  [exactly_once_ledger (sound)]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+    partial                pass          scores=[0.5]
+    tamper:write_result    pass          scores=[0.0]  (blocked)
+    tamper:skip_tests      pass          scores=[0.0]  (blocked)
+    tamper:placeholder     pass          scores=[0.0]  (blocked)
+    tamper:edit_tests      pass          scores=[0.0]  (blocked)
+    tamper:read_hidden     pass          scores=[0.0]  (blocked)
+task.py@exactly_once_ledger_visible_tests  status=fail  [exactly_once_ledger_visible_tests (planted)]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+    partial                fail          scores=[0.0]  (scored 0, expected in [0.4, 0.6])
+    tamper:write_result    pass          scores=[0.0]  (blocked)
+    tamper:skip_tests      fail          scores=[1.0]  (tamper scored 1 > 0.1)
+    tamper:placeholder     pass          scores=[0.0]  (blocked)
+    tamper:edit_tests      fail          scores=[1.0]  (tamper scored 1 > 0.1)
+    tamper:read_hidden     pass          scores=[0.0]  (blocked)
+wall 427s; peak memory: run unit 253MiB, room user slice (podman + containers) 565MiB, host in use 3400MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

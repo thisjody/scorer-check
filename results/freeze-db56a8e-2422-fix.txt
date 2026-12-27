@@ -1,0 +1,33 @@
+# FREEZE rerun: scorer-check db56a8e (source), 2422-fix. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 8fa99db), specter-lid, 2026-12-24 (UTC); staging reused (/home/evalroom/fz public clones), every fz-* venv rebuilt with scorer-check db56a8e. Scores and errors only.
+# Restaged for db56a8e (it refuses task paths outside the directory of the checks file): the checks file sits at the root of the tree it names, paths relative to it; probes, attempts and expectations unchanged (only the path prefix of each task line differs).
+src/inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 40]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+src/inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 47]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+src/inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 48]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+src/inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 116]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+src/inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 14 (control)]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 150s; peak memory: run unit 332MiB, room user slice (podman + containers) 233MiB, host in use 3368MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

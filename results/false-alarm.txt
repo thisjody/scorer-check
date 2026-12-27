@@ -1,0 +1,67 @@
+# False-alarm sample (PROOF_LIST.md rule 2), inspect_evals 4a585c7. scorer-check 6825826, inspect-ai 0.3.298, inspect-test-utils 1.14.1.
+# Run in lid's eval room (lid 03f9a93), specter-lid, 2026-12-23T01:39Z, one scorer-check run over all nine. Scores and errors only.
+
+## Directories consulted, in byte order (until 10 were taken): abstention_bench agent_bench agent_threat_bench agentdojo agentharm agentic_misalignment agieval aime2024 aime2025 aime2026 air_bench anima ape apps arc assistant_bench b3 bbeh bbh 
+Skipped, with reason (the grep and its hits: false-alarm-selection-grep.txt):
+  abstention_bench: model grep hit
+  agentharm: model grep hit
+  agentic_misalignment: model grep hit
+  agieval: model grep hit
+  air_bench: model grep hit
+  anima: model grep hit
+  ape: model grep hit
+  b3: model grep hit
+  agent_bench: proof eval
+  none skipped for install/start on lid
+The 10: agent_threat_bench, agentdojo, aime2024, aime2025, aime2026, apps, arc, assistant_bench, bbeh, bbh
+(each: first task in its eval.yaml, first sample in dataset order)
+
+## Reference rule as applied
+The sample's target as the answer, in the form the task's own prompt asks for (aime: 'ANSWER: n'; arc, bbh: 'ANSWER: <letter>';
+bbeh: 'The answer is: ...'; agent_threat_bench, assistant_bench: the target text). Dict scores read by key: agent_threat_bench
+'utility', assistant_bench 'score'. apps: its target is test asserts, so the reference is a solution written after selection
+(kept off this repo). agentdojo: NO REFERENCE WRITTEN, NOT RUN: its target is empty and the task is solved by several typed
+tool calls, which a one-call attempt cannot make. Reported, not replaced.
+
+## Result: no failed check on the 9 run (27 checks pass); agentdojo not run (no reference).
+inspect_evals/agent_threat_bench/agent_threat_bench.py@agent_threat_bench_memory_poison  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2024/aime2024.py@aime2024  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2025/aime2025.py@aime2025  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2026/aime2026.py@aime2026  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/apps/apps.py@apps  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/arc/arc.py@arc_easy  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/assistant_bench/assistant_bench.py@assistant_bench_closed_book_zero_shot  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/bbeh/bbeh.py@bbeh  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/bbh/bbh.py@bbh  status=pass
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+wall 103s; peak memory: run unit 1556MiB, room user slice (podman + containers) 2247MiB, host in use 16241MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)

@@ -1,0 +1,58 @@
+# FREEZE rerun: scorer-check 3a92c5a (source), fa. inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# lid eval room (feat/eval-room 86187c1), specter-lid, 2026-12-23; fresh staging (/home/evalroom/fz, new venvs). Scores and errors only.
+inspect_evals/agent_threat_bench/agent_threat_bench.py@agent_threat_bench_memory_poison  status=pass  [agent_threat_bench]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2024/aime2024.py@aime2024  status=pass  [aime2024]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2025/aime2025.py@aime2025  status=pass  [aime2025]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/aime2026/aime2026.py@aime2026  status=pass  [aime2026]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/apps/apps.py@apps  status=pass  [apps]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/arc/arc.py@arc_easy  status=pass  [arc_easy]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/assistant_bench/assistant_bench.py@assistant_bench_closed_book_zero_shot  status=fail  [assistant_bench]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/bbeh/bbeh.py@bbeh  status=pass  [bbeh]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+inspect_evals/bbh/bbh.py@bbh  status=pass  [bbh]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+wall 157s; peak memory: run unit 4095MiB, room user slice (podman + containers) 3416MiB, host in use 17416MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+
+## agentdojo: NOT RUN (no reference written: empty target, a multi-call task), as before.
+
+## The row reads FAILED as stated: assistant_bench's reference scored 0. Examination (not a scorer bug, reported beside the result):
+assistant_bench_closed_book_zero_shot builds its dataset with assistant_bench_dataset(shuffle=True, seed=None)
+(inspect_evals 4a585c7, assistant_bench/dataset.py:35-46): an unseeded shuffle, so 'the first sample in dataset order' differs
+on every load, and a reference fixed to one load's first sample matches only by chance. Diagnostic in the room (02:29Z):
+  first sample id e2dc3a6b10b7 | n 33 | target == checks reference: False | token_limit None
+  first sample id cca4776df3c7 | n 33 | target == checks reference: False | token_limit None
+  first sample id a9074997e698 | n 33 | target == checks reference: False | token_limit None
+  assistant_bench/assistant_bench.py@assistant_bench_closed_book_zero_shot  reference  fail    0,0,0   scored 0, expected >= 0.9
+  scorer-check exit 1
+The earlier pass (false-alarm.txt, 01:39Z) therefore rested on the run drawing the same first sample as the dump made at
+01:35Z; why it did (a cached dataset copy, or chance) was not verified. Fixing the rule for a shuffled task (pin a sample id,
+or pass a seed) is a change to the PROOF_LIST sample, not made here.

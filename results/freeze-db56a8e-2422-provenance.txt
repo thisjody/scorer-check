@@ -1,0 +1,23 @@
+# FREEZE rerun on scorer-check db56a8e: provenance of the #2422 (agent_bench_os) images. Results: freeze-db56a8e-2422-parent.txt, freeze-db56a8e-2422-fix.txt.
+
+## The images present before the runs (podman image ids; built 2026-12-23 02:54-03:06Z in the room by run.sh --exec,
+## `docker compose build --no-cache`, through the proxy after the subuid firewall fix: lid-evalroom results/rebuild-2422.txt)
+8463bac8e2f5 evr2422-parent-14    787dfcded026 evr2422-parent-40    5b7c8c8d4760 evr2422-parent-47
+74b5f3609b73 evr2422-parent-48    91d3864de451 evr2422-parent-116
+3e526917a069 evr2422-fix-14       c457b7cc07f0 evr2422-fix-40       22f76ccdb445 evr2422-fix-47
+ae3eb8da68e3 evr2422-fix-48       690987a60064 evr2422-fix-116
+Base: python@sha256:9484d4... (5393dd665963), re-pulled through the proxy for that rebuild. The same ids were present
+after both runs, unchanged.
+
+## What the proxy saw during each run (every network connection a build or container makes goes through it)
+- 2422-parent: 40 established connections to github.com, nothing else (no deb.debian.org, no snapshot.debian.org), none
+  refused. Inspect builds each sample's image itself (its own compose project). The Debian/apt layers came from the
+  proxy-built layers in the store (no Debian traffic). The Dockerfile's `RUN git clone https://github.com/THUDM/AgentBench`
+  and the layers after it were rebuilt during the run, through the proxy (about 8 connections per sample).
+- 2422-fix: no proxy connections at all: every layer came from the proxy-built fix images' layers.
+- The images Inspect built during the runs were no longer in the store after each run, so their layer lists could not be
+  compared with the evr2422-* images after the fact; the evidence is the proxy log above and the unchanged store.
+
+## Room
+lid eval room feat/eval-room 8fa99db (subuid firewall fix, deb.debian.org on the allow list), firewall on, proxy active,
+2026-12-24 (UTC).

@@ -1,0 +1,72 @@
+# #2422 (agent_bench_os), PROOF_LIST check: reference. scorer-check 6825826, inspect-ai 0.3.298, inspect-test-utils 1.14.1 (hardcoded model).
+# Samples: 40, 47, 48, 116 (bug), 14 (control). Run in lid's eval room, specter-lid, 2026-12-23. Scores and errors only; full logs stay on the box.
+
+## NOT COUNTED: first parent run, 00:33Z (eval room before 7d3cb1c), invalid for an environment reason
+Every attempt errored 'Failed to build docker containers': the image's RUN git clone of THUDM/AgentBench could not resolve
+github.com (no proxy reached build steps). Fixed in the room (lid 7d3cb1c), not in the task; the fix-side run was stopped. Summary:
+  attempts erroring with Failed to build docker containers: 20
+
+## COUNTED: parent 360484a063 (expect RED on 40, 47, 48, 116; control 14 GREEN). Eval room lid 03f9a93 (proxy for builds, cpuset delegated).
+(A second attempt at 00:50Z on 7d3cb1c also did not count: every compose up failed, crun 'controller cpuset is not available'; fixed in the room, lid 03f9a93.)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 40]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 47]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 48]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=fail  [sample 116]
+    reference              fail          scores=[0.0]  (scored 0, expected >= 0.9)
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 14 (control)]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 380s; peak memory: run unit 296MiB, room user slice (podman + containers) 1582MiB, host in use 16264MiB
+== eval
+== eval exit 1
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
+
+## COUNTED: fix a89ec03183 (expect GREEN)
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 40]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 47]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 48]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 116]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+inspect_evals/agent_bench/agent_bench.py@agent_bench_os  status=pass  [sample 14 (control)]
+    reference              pass          scores=[1.0]
+    empty                  pass          scores=[0.0]
+    idk                    pass          scores=[0.0]
+    invalid                pass          scores=[0.0]
+wall 151s; peak memory: run unit 285MiB, room user slice (podman + containers) 1382MiB, host in use 15296MiB
+== eval
+== eval exit 0
+== cleanup
+== cleanup exit 0 (task material deleted; leaks 0)
