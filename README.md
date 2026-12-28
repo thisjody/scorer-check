@@ -209,3 +209,8 @@ that name equals or contains the target or answer. Scores can still tell a reade
 credits.
 
 MIT licence.
+
+## The story
+
+The story behind this repo is on epistemic.sh: [yesno](https://epistemic.sh/repos/scorer-check/). It opens from
+[what it can't do](https://epistemic.sh/repos/what-it-cant-do/), which ties this repo to the others.
