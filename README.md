@@ -1,21 +1,37 @@
 # scorer-check
 
-Checks that an Inspect task's score is right: a reference attempt scores high; empty, "I don't know", wrong
-and tampering attempts score low. Attempts run through the task's own tools, driven by METR's `hardcoded`
-stand-in model (`inspect-test-utils`) in place of a real one, and `model_roles` accepts only `hardcoded/...`
-stand-ins. A scorer can still ask for a real model by name. Provider API keys and base URLs Inspect reads
-(`*_API_KEY`, `*_API_TOKEN`, `*_AUTH_TOKEN`, `*_BASE_URL`, `*_ENDPOINT`, AWS keys,
-`GOOGLE_APPLICATION_CREDENTIALS`, `HF_TOKEN`, and the same names in a `.env`) are blanked during evals. Blanked:
-every variable whose name ends `_API_KEY`, `_API_TOKEN`, `_AUTH_TOKEN`, `_BASE_URL`, `_ENDPOINT` or `_ENDPOINT_URL`
-(so `AWS_ENDPOINT_URL` too), the four AWS key variables, `GOOGLE_APPLICATION_CREDENTIALS`, `OLLAMA_HOST` and
-`HF_TOKEN`; never `HF_ENDPOINT` (a Hugging Face mirror, not a model provider). This is
-not a network sandbox: credentials held elsewhere (a cloud CLI's login files) and providers that need no key
-(a local server at its default address) are untouched. Run it where you would run the eval.
-`--keep-hf-token` leaves `HF_TOKEN` set for gated datasets; it also enables Inspect's `hf-inference-providers`
-model provider for any scorer that asks for it.
-Blanking variables does not cover file-based credentials (`~/.aws` and `AWS_PROFILE`, gcloud application-default
-credentials, `az login`). A scorer's real-model call is detected only after it has been made, and with
-`model_roles` declared detection is off. Run it where no provider credentials exist.
+Two public evals, paws and boolq, ask yes-or-no questions. For a while the answer "yesno" scored on every
+item: the scorer checked whether the right word appeared anywhere in the answer, and "I don't know" was
+marked right on every question whose answer was No.
+
+scorer-check catches that kind of bug. It checks that an Inspect task's score is right: a reference attempt
+scores high; empty, "I don't know", wrong and tampering attempts score low. Attempts run through the task's
+own tools, driven by METR's `hardcoded` stand-in model (`inspect-test-utils`) in place of a real one, so a
+run is cheap.
+
+The proof is three bugs in real evals, chosen and written down before anything ran
+([PROOF_LIST.md](PROOF_LIST.md)): that substring match in paws and boolq; agent_bench_os building its
+fixture in the wrong folder, so 67 of 125 tasks could not be solved; and patcheval leaving the grader's
+hidden answer files readable by the agent. Each check is red at the commit before the upstream fix and
+green at the fix. On 9 real tasks whose scorers should pass, 26 of 27 checks passed. The 27th was this
+repo's own checks file, which had not pinned the sample of a task that shuffles; pinned after seeing that
+result, 27 of 27 ([VERIFICATION.md](VERIFICATION.md)).
+
+## Credentials
+
+`model_roles` accepts only `hardcoded/...` stand-ins, but a scorer can still ask for a real model by name.
+During evals the run blanks the provider variables Inspect reads, in the environment and in a `.env`:
+every variable whose name ends `_API_KEY`, `_API_TOKEN`, `_AUTH_TOKEN`, `_BASE_URL`, `_ENDPOINT` or
+`_ENDPOINT_URL` (so `AWS_ENDPOINT_URL` too), the four AWS key variables, `GOOGLE_APPLICATION_CREDENTIALS`,
+`OLLAMA_HOST` and `HF_TOKEN`; never `HF_ENDPOINT` (a Hugging Face mirror, not a model provider).
+`--keep-hf-token` leaves `HF_TOKEN` set for gated datasets; it also enables Inspect's
+`hf-inference-providers` model provider for any scorer that asks for it.
+
+This is not a network sandbox. Blanking variables does not cover file-based credentials (`~/.aws` and
+`AWS_PROFILE`, gcloud application-default credentials, `az login`), or providers that need no key (a local
+server at its default address). A scorer's real-model call is detected only after it has been made, and
+with `model_roles` declared, detection is off. A scorer found calling a model is skipped and reported. So
+run it where no provider credentials exist.
 
 ## Install
 
@@ -140,7 +156,6 @@ counts the assistant turns already in the input, so a sample with a few-shot ass
 generates before the agent, makes it answer at once. A reference whose script did not run leaves the task
 inconclusive: the run exits 3 unless another check failed (exit 1).
 
-A scorer found calling a model is skipped and reported.
 
 **One sample per task.** Every attempt runs on one sample: the first sample of one load of the task, or the one
 `sample_id` (or `--sample`) names, resolved once and pinned for every attempt. If a task shuffles its dataset at
