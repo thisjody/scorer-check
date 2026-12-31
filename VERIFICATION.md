@@ -20,7 +20,7 @@ Every later change touches only README.md, PROOF_LIST.md, this file, the two `re
 
 ## Environment
 
-specter-lid (Linux), Python 3.12, inspect-ai 0.3.298 (pinned exactly), inspect-test-utils 1.14.1 (METR's
+lid (Linux), Python 3.12, inspect-ai 0.3.298 (pinned exactly), inspect-test-utils 1.14.1 (METR's
 `hardcoded` stand-in model, the version Hawk PR #3738 pins). inspect-test-utils pulls in `pytest` and
 `inspect-scout` as runtime dependencies, so installing scorer-check installs them. Container runs used stock
 Inspect on a Docker-compatible engine (rootless Podman behind a version shim), never Docker itself.

@@ -143,8 +143,8 @@ A missing or wrong `score_key` is not caught at load. When the score is a dict i
 must exit 0. For any other script the runner prints the sentinel once the call returns, whatever the script's
 exit code, and `set -e` inside the script does not change that. So a scripted invalid attempt whose commands
 fail (a copy from a wrong path, say) can score low and read `pass` without the wrong answer ever being written:
-a false pass on that check. An attempt given as an `answer` has no script and is not affected. Until v2 (which
-holds every script to exit 0), prefer `answer` for invalid attempts, and run any invalid or partial script by
+a false pass on that check. An attempt given as an `answer` has no script and is not affected. Holding every
+script to exit 0 is next, not built; until then, prefer `answer` for invalid attempts, and run any invalid or partial script by
 hand in the sandbox once to see that it does what it should.
 
 Any attempt with a script must show that the script ran (the sentinel above). One that does not is
@@ -227,5 +227,22 @@ MIT licence.
 
 ## The story
 
+The checks ran on [lid](https://github.com/thisjody/lid), the build box. [judge-kit](https://github.com/thisjody/judge-kit)
+measures a judge before anyone leans on it; scorer-check checks the scorer underneath.
+
 The story behind this repo is on epistemic.sh: [yesno](https://epistemic.sh/repos/scorer-check/). It opens from
 [what it can't do](https://epistemic.sh/repos/what-it-cant-do/), which ties this repo to the others.
+
+## Feedback
+
+Corrections are wanted, on the checks and the three-bug proof most of all: whether a pass means the scorer was
+tested, and whether each proof bug goes red and green the way `PROOF_LIST.md` says. `VERIFICATION.md` says what ran,
+and its "Not covered" section says what didn't.
+
+- Open an issue on this repository, one point per issue, citing the section of this README or `VERIFICATION.md`, or
+  the file and line. A one-line "the invalid check reads pass on ... because ..." is enough.
+- If something does not run, paste the command and the output.
+- If a statement here reads stronger than its evidence, say which one. That is the most useful kind.
+
+Every correction is fixed with a failing check first where one is possible, and is credited in
+`VERIFICATION.md` unless you ask otherwise.
